@@ -1,6 +1,14 @@
+<p align="center">
+  <img src="banner.svg" alt="Sprint burn down: task board, burn down charts and contribution tracking for student teams" width="100%">
+</p>
+
 # Sprint burn down
 
 A burn down chart and task board for student teams. It follows the Scrum pattern: a team of six, three sprints, and a chart that shows how much work is left. It runs in the browser, so there is nothing to install. The whole tool is one file, `index.html`, and your team's data is saved inside that file.
+
+**Start here:** the [About page](about.html) has a four-minute walkthrough video, a short overview and the launch and download buttons. To use the tool, download `index.html`, put it in your team's repository and open it in your browser.
+
+[Open the About page](about.html) | [Download index.html](https://github.com/martinsolent/burn-down-app/raw/main/index.html)
 
 The three sprints are:
 
