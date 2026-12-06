@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint Burn Down</title>
+<!-- Your team's data is the JSON block below. The tool rewrites it when you press Save. Each task is on its own line so git can merge changes. -->
+<script type="application/json" id="team-data">
+{
+"project":{"name":"Untitled project","team":"","brief":"","startDate":"2026-12-07"},
+"members":[
+{"id":"m1","name":"Member 1","role":""},
+{"id":"m2","name":"Member 2","role":""},
+{"id":"m3","name":"Member 3","role":""},
+{"id":"m4","name":"Member 4","role":""},
+{"id":"m5","name":"Member 5","role":""},
+{"id":"m6","name":"Member 6","role":""}
+],
+"sprints":[
+{"weeks":4,"name":"Requirements","goal":"Find out what the client needs and agree what is in scope.","review":""},
+{"weeks":4,"name":"Proof of concept","goal":"Show that the riskiest part of the idea can work.","review":""},
+{"weeks":4,"name":"Minimum viable product","goal":"Build the smallest version worth presenting to the client.","review":""}
+],
+"tasks":[
+
+]
+}
+</script>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--amber:#d29922;--red:#f85149;--radius:8px;
+--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.25}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
+.brand{flex:1;min-width:200px}
+.brand h1{font-size:18px}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:14px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:#238636;border-color:#2ea043;color:#fff}
+.btn.primary:hover{background:#2ea043}
+.btn.danger{color:var(--red)}
+.btn.small{padding:3px 8px;font-size:13px}
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px;box-shadow:0 8px 24px #010409cc;display:none}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 10px}
+.menu button:hover{background:var(--panel2)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;padding:0 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:11px 14px;color:var(--muted);white-space:nowrap}
+nav.tabs button:hover{color:var(--text)}
+nav.tabs button[aria-current="page"]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:16px;margin-bottom:10px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tile .v{font-size:24px;font-weight:600;margin-top:2px}
+.tile .s{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+.pill.ok{color:var(--green);border-color:#2ea04366;background:#2ea04318}
+.pill.warn{color:var(--amber);border-color:#d2992266;background:#d2992218}
+.pill.bad{color:var(--red);border-color:#f8514966;background:#f8514918}
+.pill.idle{color:var(--muted)}
+.sec{margin-top:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--muted);font-family:var(--sans);font-size:12px}
+.sprintcard{cursor:pointer;text-align:left;width:100%}
+.sprintcard:hover{border-color:var(--accent)}
+.bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;min-width:70px}
+.bar>span{display:block;height:100%;background:var(--accent)}
+</style>
+<style>
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 11px 3px 4px;font-size:13px}
+.chip.all{padding-left:11px}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:#388bfd1f}
+.av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700;color:#0d1117;flex:none}
+.av.none{background:var(--panel2);color:var(--muted);border:1px dashed var(--muted)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:800px){.board{grid-template-columns:1fr}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-height:140px}
+.col.over{border-color:var(--accent);background:#388bfd12}
+.col h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;margin-bottom:8px}
+.task{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:9px 10px;margin-bottom:8px;cursor:grab}
+.task:hover{border-color:var(--muted)}
+.task.dragging{opacity:.4}
+.task .t{font-size:14px;text-align:left;background:none;border:0;padding:0;display:block;width:100%;font-weight:500}
+.task .meta{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:var(--muted)}
+.task .pts{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.task .mv{margin-left:auto;display:flex;gap:3px}
+.task .mv button{background:none;border:1px solid var(--line);border-radius:4px;width:24px;height:22px;line-height:1;color:var(--muted)}
+.task .mv button:hover{color:var(--text);border-color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:8px 2px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 3px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+textarea{resize:vertical;min-height:70px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.t th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+table.t td.n,table.t th.n{text-align:center}
+.scroll{overflow-x:auto}
+td.cell{text-align:center;font-family:var(--mono);min-width:44px}
+td.cell.zero{background:#f8514922;color:var(--red);font-weight:700}
+td.cell.has{background:#2ea04330;color:var(--text)}
+td.cell.future{color:#484f58}
+td.cell.now{outline:1px solid var(--accent);outline-offset:-1px}
+.flags{list-style:none;margin:0;padding:0}
+.flags li{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+.flags li:last-child{border:0}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:20px;width:min(520px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:#010409b3}
+dialog h2{font-size:17px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.actions .left{margin-right:auto}
+.memrow{display:grid;grid-template-columns:30px 1fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.note{font-size:13px;color:var(--muted)}
+.hint{background:#388bfd14;border:1px solid #388bfd55;border-radius:var(--radius);padding:10px 14px;font-size:14px}
+.banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 20px;background:#388bfd1f;border-bottom:1px solid #388bfd66;font-size:14px}
+.banner span{flex:1;min-width:220px}
+.banner[hidden]{display:none}
+@media print{
+ .banner{display:none!important}
+ :root{--bg:#fff;--panel:#fff;--panel2:#f6f8fa;--line:#d0d7de;--text:#1f2328;--muted:#59636e}
+ html{color-scheme:light}
+ header.top .btn,header.top #saveState,header.top .menuwrap,nav.tabs,.filters,.task .mv,.noprint{display:none!important}
+ header.top{position:static}
+ .card,.tile{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><h1 id="hdrTitle">Sprint Burn Down</h1><p id="hdrSub"></p></div>
+ <span id="saveState" class="note"></span>
+ <button class="btn" id="saveBtn" data-act="saveFile">Save to index.html</button>
+ <button class="btn primary" data-act="addTask">+ Add task</button>
+ <div class="menuwrap">
+  <button class="btn" data-act="menu" aria-haspopup="true" aria-expanded="false" id="menuBtn">Save and share ▾</button>
+  <div class="menu" id="menu" role="menu">
+   <button data-act="exportJSON" role="menuitem">Export backup (JSON)</button>
+   <button data-act="importOpen" role="menuitem">Import backup (JSON)</button>
+   <button data-act="exportCSV" role="menuitem">Export tasks (CSV)</button>
+   <button data-act="print" role="menuitem">Print this view</button>
+   <hr>
+   <button data-act="example" role="menuitem">Load example team</button>
+   <button data-act="clear" role="menuitem" style="color:var(--red)">Clear everything</button>
+  </div>
+ </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Views"></nav>
+<div id="banner" class="banner" role="status" hidden></div>
+<main id="main"></main>
+
+<dialog id="taskDlg"></dialog>
+<dialog id="ioDlg"></dialog>
+<dialog id="confirmDlg"></dialog>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+const COLORS=['#58a6ff','#3fb950','#e3b341','#f778ba','#a371f7','#ff9b6b','#56d4dd','#c9d1d9'];
+const POINTS=[1,2,3,5,8,13];
+const STATUS=[['todo','To do'],['doing','In progress'],['done','Done']];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayStr=()=>iso(new Date());
+const toUTC=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const diff=(a,b)=>Math.round((toUTC(b)-toUTC(a))/864e5);
+const addDays=(s,n)=>{const t=new Date(toUTC(s)+n*864e5);return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`};
+const fmt=s=>new Date(toUTC(s)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const mondayOf=s=>addDays(s,-((new Date(toUTC(s)).getUTCDay()+6)%7));
+
+function blank(){
+  return {v:1,
+    project:{name:'Untitled project',team:'',brief:'',startDate:mondayOf(todayStr())},
+    members:Array.from({length:6},(_,i)=>({id:uid(),name:'Member '+(i+1),role:''})),
+    sprints:[{weeks:4,name:'Requirements',goal:'Find out what the client needs and agree what is in scope.',review:''},
+             {weeks:4,name:'Proof of concept',goal:'Show that the riskiest part of the idea can work.',review:''},
+             {weeks:4,name:'Minimum viable product',goal:'Build the smallest version worth presenting to the client.',review:''}],
+    tasks:[],ui:{view:'overview',filter:'all'}};
+}
+const UIKEY='sprint-burndown-ui',DKEY='sprint-burndown-draft';
+const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const DATA_RE=/(<script type="application\/json" id="team-data">)([\s\S]*?)(<\/script>)/;
+const hashText=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)};
+function serializeData(st){
+  const j=x=>JSON.stringify(x).replace(/</g,'\\u003c');
+  const tasks=st.tasks.slice().sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  return '{\n"project":'+j(st.project)+',\n"members":[\n'+st.members.map(j).join(',\n')+'\n],\n"sprints":[\n'+st.sprints.map(j).join(',\n')+'\n],\n"tasks":[\n'+tasks.map(j).join(',\n')+'\n]\n}';
+}
+const stripUi=st=>({project:st.project,members:st.members,sprints:st.sprints,tasks:st.tasks});
+const byCreated=(a,b)=>(a.c||0)-(b.c||0);
+function valid(d){const ok=d&&d.project&&Array.isArray(d.members)&&Array.isArray(d.tasks)&&Array.isArray(d.sprints)&&d.sprints.length===3&&d.project.startDate;if(ok)d.sprints.forEach(sp=>{sp.weeks=Math.min(12,Math.max(1,parseInt(sp.weeks||d.project.weeks||4,10)))});return !!ok}
+let loadedText='',loadedRev='',orphanDraft=null;
+let S=load();
+function load(){
+  let d=null;
+  try{d=JSON.parse(document.getElementById('team-data').textContent)}catch(e){}
+  if(!d||!valid(d))d=blank();
+  d.tasks.sort(byCreated);
+  loadedText=serializeData(d);loadedRev=hashText(loadedText);
+  try{
+    const r=localStorage.getItem(DKEY);
+    if(r){const dr=JSON.parse(r);
+      if(dr&&dr.state&&valid(dr.state)){if(dr.base===loadedRev){d=dr.state;d.tasks.sort(byCreated)}else orphanDraft=dr}}
+  }catch(e){}
+  d.ui={view:'overview',filter:'all'};
+  try{Object.assign(d.ui,JSON.parse(localStorage.getItem(UIKEY)||'{}'))}catch(e){}
+  return d;
+}
+const isDirty=()=>serializeData(S)!==loadedText;
+function save(){
+  try{
+    localStorage.setItem(UIKEY,JSON.stringify(S.ui||{}));
+    if(isDirty())localStorage.setItem(DKEY,JSON.stringify({base:loadedRev,state:stripUi(S)}));else localStorage.removeItem(DKEY);
+  }catch(e){}
+  renderSaveState();
+}
+function renderSaveState(){
+  const s=$('#saveState'),b=$('#saveBtn');if(!s)return;
+  const d=isDirty();s.textContent=d?'Unsaved changes':'Saved in index.html';
+  s.style.color=d?'var(--amber)':'var(--muted)';b.classList.toggle('primary',d);
+}
+function markSaved(text){loadedText=text;loadedRev=hashText(text);try{localStorage.removeItem(DKEY)}catch(e){}renderSaveState()}
+window.addEventListener('beforeunload',e=>{if(isDirty()){e.preventDefault();e.returnValue=''}});
+function showBanner(msg,buttons){
+  const b=$('#banner');b.hidden=false;
+  b.innerHTML=`<span>${esc(msg)}</span>${(buttons||[]).map(([a,l,p])=>`<button class="btn small${p?' primary':''}" data-act="${a}">${l}</button>`).join('')}<button class="btn small" data-act="bannerClose">Dismiss</button>`;
+}
+/* saving into index.html */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('sprint-burndown',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbGet(k){try{const db=await idb();return await new Promise(res=>{const q=db.transaction('h').objectStore('h').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const db=await idb();await new Promise(res=>{const t=db.transaction('h','readwrite');t.objectStore('h').put(v,k);t.oncomplete=res;t.onerror=res})}catch(e){}}
+function downloadHtml(text){
+  const out=SOURCE.replace(DATA_RE,(m,a,b,c)=>a+'\n'+text+'\n'+c);
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+    markSaved(text);showBanner('Downloaded a new index.html. Replace the index.html in your repo folder with it, then commit and push.')}
+  catch(e){showBanner('This browser would not download the file. Use Save and share, then Export backup, instead.')}
+}
+async function saveFile(){
+  if(!S.project.pid)S.project.pid=uid();
+  const text=serializeData(S);
+  if(window.showOpenFilePicker){
+    try{
+      let h=await idbGet('h:'+S.project.pid);
+      if(h){let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});if(p!=='granted')h=null}
+      if(!h){
+        showBanner('Choose your copy of index.html. After this first time, Save writes straight into it.');
+        const picked=await window.showOpenFilePicker({types:[{description:'index.html',accept:{'text/html':['.html']}}],multiple:false});
+        h=picked[0];const p=await h.requestPermission({mode:'readwrite'});
+        if(p!=='granted'){showBanner('The browser did not give permission to change that file.');return}
+      }
+      const cur=await (await h.getFile()).text();
+      const m=cur.match(DATA_RE);
+      if(!m){showBanner('That file does not look like this tool, so nothing was saved. Choose your index.html.');return}
+      let fileRev;try{fileRev=hashText(serializeData(JSON.parse(m[2])))}catch(e){fileRev='unreadable'}
+      if(fileRev!==loadedRev&&fileRev!==hashText(text)){
+        if(!await ask('index.html has changed since you opened it','Changes from a teammate may have arrived with a pull. Saving now replaces the data in the file with what is on your screen. Cancel and reload the page if you want to keep theirs.','Overwrite'))return;
+      }
+      const out=cur.replace(DATA_RE,(mm,a,b,c)=>a+'\n'+text+'\n'+c);
+      const w=await h.createWritable();await w.write(out);await w.close();
+      await idbSet('h:'+S.project.pid,h);
+      markSaved(text);showBanner('Saved into '+h.name+'. Commit and push it to share with the team.');return;
+    }catch(e){if(e&&e.name==='AbortError'){$('#banner').hidden=true;return}}
+  }
+  downloadHtml(text);
+}
+/* ---------- maths ---------- */
+function sprintInfo(i){let off=0;for(let k=0;k<i;k++)off+=S.sprints[k].weeks*7;const weeks=S.sprints[i].weeks,len=weeks*7,start=addDays(S.project.startDate,off);return{i,len,weeks,start,end:addDays(start,len)}}
+const totalWeeks=()=>S.sprints.reduce((a,x)=>a+x.weeks,0);
+function sprintAtDay(td){let off=0;for(let k=0;k<3;k++){off+=S.sprints[k].weeks*7;if(td<off)return k}return 2}
+function weekStarts(){const a=[];let w=0;S.sprints.forEach(x=>{a.push(w);w+=x.weeks});return a}
+function series(i){
+  const inf=sprintInfo(i),tasks=S.tasks.filter(t=>t.sprint===i);
+  const items=tasks.map(t=>{
+    const a=Math.min(Math.max(diff(inf.start,t.added||inf.start),0),inf.len);
+    let d=null;
+    if(t.status==='done'&&t.done){const x=diff(inf.start,t.done);if(x<=inf.len)d=Math.max(1,x)}
+    return{p:t.points,a,d};
+  });
+  const rem=[];
+  for(let k=0;k<=inf.len;k++)rem.push(items.reduce((s,x)=>s+(x.a<=k&&!(x.d!==null&&x.d<=k)?x.p:0),0));
+  const initial=rem[0];
+  const ideal=rem.map((_,k)=>initial*(1-k/inf.len));
+  const td=diff(inf.start,todayStr());
+  const nowIdx=td<0?-1:Math.min(td,inf.len);
+  const total=tasks.reduce((s,t)=>s+t.points,0);
+  const done=tasks.filter(t=>t.status==='done').reduce((s,t)=>s+t.points,0);
+  let label,tone;
+  if(!tasks.length){label='No tasks yet';tone='idle'}
+  else if(td<0){label='Starts '+fmt(inf.start);tone='idle'}
+  else if(td>inf.len){const left=rem[inf.len];label=left?`Closed with ${left} pts unfinished`:'Finished, nothing left over';tone=left?'warn':'ok'}
+  else{const gap=rem[nowIdx]-ideal[nowIdx];
+    if(initial===0){label='No planned work at the start';tone='idle'}
+    else if(gap>0.5){label=`Behind the line by ${Math.round(gap)} pts`;tone=gap>initial*0.25?'bad':'warn'}
+    else{label='On track';tone='ok'}}
+  return{inf,rem,ideal,initial,nowIdx,td,total,done,tasks,label,tone,left:total-done};
+}
+function weekly(){
+  const W=totalWeeks(),pts={},cnt={};
+  S.members.forEach(m=>{pts[m.id]=Array(W).fill(0);cnt[m.id]=Array(W).fill(0)});
+  S.tasks.forEach(t=>{
+    if(t.status!=='done'||!t.done||!pts[t.owner])return;
+    let w=Math.floor(diff(S.project.startDate,t.done)/7);
+    w=Math.min(Math.max(w,0),W-1);
+    pts[t.owner][w]+=t.points;cnt[t.owner][w]++;
+  });
+  const cw=Math.floor(diff(S.project.startDate,todayStr())/7);
+  return{W,pts,cnt,cw};
+}
+function flags(){
+  const {W,pts,cw}=weekly(),out=[];
+  S.members.forEach(m=>{
+    const zero=[];
+    for(let w=0;w<Math.min(cw,W);w++)if(pts[m.id][w]===0)zero.push(w);
+    if(zero.length)out.push({m,kind:'zero',text:`nothing completed in ${zero.length>1?'weeks':'week'} ${zero.map(w=>w+1).join(', ')}`,n:zero.length});
+  });
+  for(let i=0;i<3;i++){
+    if(diff(sprintInfo(i).start,todayStr())<0)continue;
+    S.members.forEach(m=>{if(!S.tasks.some(t=>t.sprint===i&&t.owner===m.id))out.push({m,kind:'none',text:`has no tasks in Sprint ${i+1}`,n:1})});
+  }
+  return out;
+}
+const mem=id=>S.members.find(m=>m.id===id);
+const mColor=id=>{const i=S.members.findIndex(m=>m.id===id);return COLORS[(i<0?0:i)%COLORS.length]};
+const initials=n=>(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const avatar=id=>{const m=mem(id);return m?`<span class="av" style="background:${mColor(id)}" aria-hidden="true">${esc(initials(m.name))}</span>`:`<span class="av none" aria-hidden="true">–</span>`};
+const ownerName=id=>mem(id)?mem(id).name:'Unassigned';
+const sprintName=i=>`Sprint ${i+1} · ${S.sprints[i].name}`;
+
+/* ---------- chart ---------- */
+function chart(i,mini){
+  const s=series(i),W=mini?420:820,H=mini?210:360;
+  const m=mini?{l:32,r:10,t:10,b:24}:{l:48,r:18,t:16,b:38};
+  const pw=W-m.l-m.r,ph=H-m.t-m.b,len=s.inf.len;
+  const ymax=Math.max(1,s.initial,...s.rem);
+  const step=ymax<=10?2:ymax<=30?5:ymax<=60?10:20,top=Math.ceil(ymax/step)*step;
+  const X=d=>m.l+pw*d/len,Y=v=>m.t+ph*(1-v/top);
+  let g='';
+  for(let v=0;v<=top;v+=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#30363d" stroke-width="1"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  for(let k=0;k<=s.inf.weeks;k++){
+    const x=X(k*7);
+    g+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t+ph}" stroke="#30363d" stroke-dasharray="2 4"/>`;
+    if(k<s.inf.weeks)g+=`<text x="${X(k*7+3.5)}" y="${H-m.b+16}" text-anchor="middle">Wk ${k+1}</text>`;
+  }
+  g+=`<text x="${X(len)}" y="${H-m.b+16}" text-anchor="end" style="display:none"></text>`;
+  g+=`<line x1="${X(0)}" y1="${Y(s.initial)}" x2="${X(len)}" y2="${Y(0)}" stroke="#8b949e" stroke-width="2" stroke-dasharray="6 5"/>`;
+  if(s.nowIdx>=0){
+    const last=s.nowIdx,pts=[];
+    for(let d=0;d<=last;d++)pts.push(`${X(d).toFixed(1)},${Y(s.rem[d]).toFixed(1)}`);
+    if(last>0)g+=`<path d="M${X(0)},${Y(0)} L${pts.join(' L')} L${X(last)},${Y(0)} Z" fill="#58a6ff" fill-opacity=".12"/>`;
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#58a6ff" stroke-width="${mini?2.5:3}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for(let d=0;d<=last;d++){
+      const ch=d===0||d===last||s.rem[d]!==s.rem[d-1];
+      if(!ch||(mini&&d!==last))continue;
+      g+=`<circle cx="${X(d)}" cy="${Y(s.rem[d])}" r="${d===last?5:3.5}" fill="${d===last?'#0d1117':'#58a6ff'}" stroke="#58a6ff" stroke-width="2"><title>${fmt(addDays(s.inf.start,d))}: ${s.rem[d]} points left</title></circle>`;
+    }
+    if(s.td>=0&&s.td<=len)g+=`<line x1="${X(last)}" x2="${X(last)}" y1="${m.t}" y2="${m.t+ph}" stroke="#d29922" stroke-width="1.5"/><text x="${X(last)}" y="${m.t-3}" text-anchor="middle" style="fill:#d29922">today</text>`;
+  }
+  if(!mini)g+=`<text transform="translate(13 ${m.t+ph/2}) rotate(-90)" text-anchor="middle">Story points left</text>`;
+  const alt=`Burn down for ${sprintName(i)}. ${s.initial} points planned at the start. ${s.nowIdx>=0?s.rem[s.nowIdx]+' points left now.':'Sprint not started.'}`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">${g}</svg>`;
+}
+const legend=`<div class="legend"><span><i style="border-color:#58a6ff"></i>Points left (actual)</span><span><i style="border-color:#8b949e;border-top-style:dashed"></i>Ideal line</span><span><i style="border-color:#d29922;width:3px;border-top-width:14px"></i>Today</span></div>`;
+
+/* ---------- views ---------- */
+function renderHeader(){
+  $('#hdrTitle').textContent=S.project.name||'Sprint Burn Down';
+  $('#hdrSub').textContent=[S.project.team,`${totalWeeks()} weeks from ${fmt(S.project.startDate)}`,S.members.length+' members'].filter(Boolean).join(' · ');
+  document.title=(S.project.name||'Sprint Burn Down')+' · burn down';
+}
+function renderTabs(){
+  const v=S.ui.view,tabs=[['overview','Overview'],['s0','Sprint 1'],['s1','Sprint 2'],['s2','Sprint 3'],['contrib','Contribution'],['setup','Setup'],['guide','Guide']];
+  $('#tabs').innerHTML=tabs.map(([k,l])=>`<button data-act="view" data-v="${k}" ${v===k?'aria-current="page"':''}>${l}</button>`).join('');
+}
+function render(){
+  renderHeader();renderTabs();
+  const v=S.ui.view,el=$('#main');
+  if(v==='overview')el.innerHTML=vOverview();
+  else if(/^s[0-2]$/.test(v))el.innerHTML=vSprint(+v[1]);
+  else if(v==='contrib')el.innerHTML=vContrib();
+  else if(v==='guide')el.innerHTML=vGuide();
+  else el.innerHTML=vSetup();
+  wireDnD();
+}
+function vOverview(){
+  const all=[0,1,2].map(series),total=all.reduce((a,s)=>a+s.total,0),done=all.reduce((a,s)=>a+s.done,0);
+  const nTasks=S.tasks.length,nDone=S.tasks.filter(t=>t.status==='done').length;
+  const td=diff(S.project.startDate,todayStr()),wk=Math.floor(td/7)+1,W=totalWeeks();
+  let where;
+  if(td<0)where=`Starts ${fmt(S.project.startDate)}`;
+  else if(wk>W)where='Project period ended';
+  else where=`Week ${wk} of ${W}`;
+  const cur=td<0?0:sprintAtDay(td);
+  const fl=flags().filter(f=>f.kind==='zero');
+  return `
+  ${S.tasks.length?'':`<div class="hint" style="margin-bottom:14px"><strong>Start here.</strong> Open <a href="#" data-act="view" data-v="setup" style="color:var(--accent)">Setup</a> to enter the project, the start date and the six team members. Then add tasks to Sprint 1. The <a href="#" data-act="view" data-v="guide" style="color:var(--accent)">Guide</a> explains how a team shares it and uses it in stand-ups. Want to see it filled in first? Use <em>Save and share → Load example team</em>.</div>`}
+  ${S.project.brief?`<p class="muted" style="margin:0 0 14px;max-width:80ch">${esc(S.project.brief)}</p>`:''}
+  <div class="grid g4">
+    <div class="tile"><div class="k">Where we are</div><div class="v" style="font-size:20px">${where}</div><div class="s">${td>=0&&wk<=W?sprintName(cur):'&nbsp;'}</div></div>
+    <div class="tile"><div class="k">Points done</div><div class="v">${done}<span class="muted" style="font-size:15px"> / ${total}</span></div><div class="s">across all three sprints</div></div>
+    <div class="tile"><div class="k">Tasks done</div><div class="v">${nDone}<span class="muted" style="font-size:15px"> / ${nTasks}</span></div><div class="s">${nTasks?Math.round(100*nDone/nTasks)+'% of tasks':'nothing added yet'}</div></div>
+    <div class="tile"><div class="k">Weekly check</div><div class="v" style="color:${fl.length?'var(--amber)':'var(--green)'}">${fl.length?fl.length+' to look at':'All clear'}</div><div class="s"><a href="#" data-act="view" data-v="contrib" style="color:var(--accent)">See contribution</a></div></div>
+  </div>
+  <div class="grid g3 sec">
+    ${all.map((s,i)=>`<button class="card sprintcard" data-act="view" data-v="s${i}" aria-label="Open ${esc(sprintName(i))}">
+      <div class="row spread"><h2 style="margin:0">${esc(sprintName(i))}</h2><span class="pill ${s.tone}">${esc(s.label)}</span></div>
+      <p class="note" style="margin:4px 0 8px">${fmt(s.inf.start)} to ${fmt(s.inf.end)} · ${s.tasks.length} tasks · ${s.done}/${s.total} pts done</p>
+      ${chart(i,true)}
+    </button>`).join('')}
+  </div>
+  <div class="legend" style="margin-top:12px"><span><i style="border-color:#58a6ff"></i>Points left</span><span><i style="border-color:#8b949e;border-top-style:dashed"></i>Ideal line</span></div>`;
+}
+function vSprint(i){
+  const s=series(i),f=S.ui.filter;
+  const tasks=s.tasks.filter(t=>f==='all'||(f==='none'?!mem(t.owner):t.owner===f));
+  const pct=s.total?Math.round(100*s.done/s.total):0;
+  const added=s.tasks.filter(t=>diff(s.inf.start,t.added||s.inf.start)>0).length;
+  const cols=STATUS.map(([k,l])=>{
+    const list=tasks.filter(t=>t.status===k);
+    return `<div class="col" data-drop="${k}" aria-label="${l}"><h3><span>${l}</span><span>${list.length} · ${list.reduce((a,t)=>a+t.points,0)} pts</span></h3>
+      ${list.map(taskCard).join('')||'<div class="empty">Nothing here.</div>'}</div>`;
+  }).join('');
+  return `
+  <div class="row spread"><div><h2 style="font-size:20px">${esc(sprintName(i))}</h2><div class="note">${fmt(s.inf.start)} to ${fmt(s.inf.end)} (${s.inf.weeks} week${s.inf.weeks>1?'s':''}, review on the last day)</div></div>
+    <div class="row"><span class="pill ${s.tone}">${esc(s.label)}</span><button class="btn primary small" data-act="addTask" data-sprint="${i}">+ Add task to this sprint</button></div></div>
+  <div class="card sec" style="margin-top:14px"><label class="f" for="goal" style="margin-top:0">Sprint goal</label>
+    <textarea id="goal" data-field="goal" data-i="${i}" style="min-height:52px" placeholder="One or two sentences on what this sprint is for">${esc(S.sprints[i].goal)}</textarea></div>
+  <div class="grid g4 sec" style="margin-top:14px">
+    <div class="tile"><div class="k">Planned at start</div><div class="v">${s.initial}<span class="muted" style="font-size:15px"> pts</span></div></div>
+    <div class="tile"><div class="k">Done</div><div class="v">${s.done}<span class="muted" style="font-size:15px"> / ${s.total}</span></div><div class="s"><div class="bar" style="margin-top:6px"><span style="width:${pct}%"></span></div></div></div>
+    <div class="tile"><div class="k">Left now</div><div class="v">${s.left}<span class="muted" style="font-size:15px"> pts</span></div></div>
+    <div class="tile"><div class="k">Added after start</div><div class="v">${added}</div><div class="s">${added?'scope grew during the sprint':'scope held steady'}</div></div>
+  </div>
+  <div class="card sec" style="margin-top:14px"><h2>Burn down</h2>${chart(i,false)}${legend}
+    <p class="note" style="margin:10px 0 0">The line drops on the day a task is marked done. If the team adds work part-way through, the line goes up. That is normal, and worth talking about at the review.</p></div>
+  <div class="sec"><div class="row spread"><h2 style="font-size:16px">Task board</h2><span class="note noprint">Drag cards between columns, or use the arrows.</span></div>
+    <div class="filters" role="group" aria-label="Filter by owner">
+      <button class="chip all" data-act="filter" data-f="all" aria-pressed="${f==='all'}">Everyone</button>
+      ${S.members.map(m=>`<button class="chip" data-act="filter" data-f="${m.id}" aria-pressed="${f===m.id}">${avatar(m.id)}${esc(m.name)}</button>`).join('')}
+      <button class="chip all" data-act="filter" data-f="none" aria-pressed="${f==='none'}">Unassigned</button>
+    </div>
+    <div class="board">${cols}</div></div>
+  <div class="card sec"><h2>Sprint review and retrospective</h2>
+    <p class="note" style="margin-top:0">What did we show the client? What went well, what should we change next sprint?</p>
+    <textarea data-field="review" data-i="${i}" aria-label="Review and retrospective notes" style="min-height:100px">${esc(S.sprints[i].review)}</textarea></div>`;
+}
+function taskCard(t){
+  const i=STATUS.findIndex(x=>x[0]===t.status);
+  return `<div class="task" draggable="true" data-id="${t.id}">
+    <button class="t" data-act="editTask" data-id="${t.id}">${esc(t.title)}</button>
+    <div class="meta">${avatar(t.owner)}<span>${esc(ownerName(t.owner))}</span><span class="pts" title="Story points">${t.points}</span>
+      ${t.status==='done'&&t.done?`<span>done ${fmt(t.done)}</span>`:''}
+      <span class="mv">${i>0?`<button data-act="move" data-id="${t.id}" data-d="-1" aria-label="Move back">←</button>`:''}${i<2?`<button data-act="move" data-id="${t.id}" data-d="1" aria-label="Move forward">→</button>`:''}</span></div></div>`;
+}
+function vContrib(){
+  const {W,pts,cnt,cw}=weekly(),ws=weekStarts(),bl=w=>ws.includes(w)?'border-left:1px solid var(--line)':'';
+  const teamDone=S.tasks.filter(t=>t.status==='done').reduce((a,t)=>a+t.points,0);
+  const fl=flags();
+  const head1=[0,1,2].map(i=>`<th colspan="${S.sprints[i].weeks}" class="n" style="border-left:1px solid var(--line)">Sprint ${i+1}</th>`).join('');
+  const head2=Array.from({length:W},(_,w)=>`<th class="n" style="${bl(w)}">${w+1}</th>`).join('');
+  const rows=S.members.map(m=>{
+    const cells=Array.from({length:W},(_,w)=>{
+      const p=pts[m.id][w],cls=w>cw?'future':(w<cw&&p===0?'zero':(p>0?'has':'')),now=w===cw?' now':'';
+      const txt=w>cw?'·':(p===0&&w<cw?'0':(p===0?'–':p));
+      return `<td class="cell ${cls}${now}" style="${bl(w)}" title="${esc(m.name)}, week ${w+1}: ${p} pts, ${cnt[m.id][w]} tasks">${txt}</td>`;
+    }).join('');
+    return `<tr><td><span class="row" style="gap:8px;flex-wrap:nowrap">${avatar(m.id)}${esc(m.name)}</span></td>${cells}</tr>`;
+  }).join('');
+  const sum=S.members.map(m=>{
+    const mine=S.tasks.filter(t=>t.owner===m.id),done=mine.filter(t=>t.status==='done');
+    const pa=mine.reduce((a,t)=>a+t.points,0),pd=done.reduce((a,t)=>a+t.points,0),share=teamDone?Math.round(100*pd/teamDone):0;
+    const per=[0,1,2].map(i=>done.filter(t=>t.sprint===i).reduce((a,t)=>a+t.points,0));
+    return `<tr><td><span class="row" style="gap:8px;flex-wrap:nowrap">${avatar(m.id)}${esc(m.name)}</span>${m.role?`<div class="note">${esc(m.role)}</div>`:''}</td>
+      <td class="n">${mine.length}</td><td class="n">${done.length}</td><td class="n">${pa}</td><td class="n"><strong>${pd}</strong></td>
+      <td><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><span style="width:${share}%"></span></div><span class="mono note" style="width:36px;text-align:right">${share}%</span></div></td>
+      <td class="n mono">${per.join(' / ')}</td></tr>`;
+  }).join('');
+  const unas=S.tasks.filter(t=>!mem(t.owner)).length;
+  return `
+  <div class="card"><h2>Weekly check</h2>
+    <p class="note" style="margin-top:0">Points completed by each person each week. A red 0 means a finished week with nothing marked done. That is a prompt for a conversation, not a verdict: someone may be partway through a big task, so look at the board first.</p>
+    ${fl.length?`<ul class="flags">${fl.map(f=>`<li><span class="pill ${f.kind==='zero'?'warn':'bad'}">${f.kind==='zero'?'quiet':'no tasks'}</span><span><strong>${esc(f.m.name)}</strong> ${esc(f.text)}</span></li>`).join('')}</ul>`:'<div class="pill ok">Everyone has completed something in every finished week</div>'}
+  </div>
+  <div class="card sec"><h2>Points completed per week</h2><div class="scroll"><table class="t"><thead><tr><th rowspan="2">Member</th>${head1}</tr><tr>${head2}</tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note" style="margin:10px 0 0">Week 1 starts ${fmt(S.project.startDate)}. Blue outline is the current week. Tasks count in the week of their done date.</p></div>
+  <div class="card sec"><h2>Totals by person</h2><div class="scroll"><table class="t"><thead><tr><th>Member</th><th class="n">Tasks</th><th class="n">Done</th><th class="n">Pts planned</th><th class="n">Pts done</th><th>Share of team points</th><th class="n">Done per sprint</th></tr></thead><tbody>${sum}</tbody></table></div>
+    ${unas?`<p class="note" style="margin:10px 0 0">${unas} task${unas>1?'s have':' has'} no owner and ${unas>1?'are':'is'} not counted against anyone.</p>`:''}
+    <p class="note" style="margin:6px 0 0">An even split would be about ${Math.round(100/Math.max(1,S.members.length))}% each. Points show size, not effort, so use this alongside what you see in supervision.</p></div>`;
+}
+function vGuide(){
+  const step=(n,t,body)=>`<div class="card sec" style="display:grid;grid-template-columns:34px 1fr;gap:12px;margin-top:14px"><div class="av" style="width:30px;height:30px;font-size:14px;background:var(--accent)">${n}</div><div><h2 style="margin-bottom:6px">${t}</h2>${body}</div></div>`;
+  return `
+  <h2 style="font-size:20px">Guide</h2>
+  <p class="muted" style="margin:4px 0 0;max-width:80ch">How a team of six gets this set up, keeps it up to date, and uses it in stand-ups with the tutor.</p>
+  ${step(1,'Put it in your private repo',`<p style="margin:0">One person downloads <strong>index.html</strong> and adds it to the team's private repository, where all six of you are contributors. Commit and push it. Everyone else pulls the repository. To use the tool, open <strong>index.html</strong> from your own copy in a browser. There is nothing to install.</p>`)}
+  ${step(2,'Set it up in the first meeting',`<p style="margin:0">Open Setup and enter the project name, the start date, the length of each sprint, and the six names. Then open Sprint 1, write the goal, and add every task the team agrees to do, each with an owner and a size in story points. Plan the whole sprint now, so the chart starts honest. Press <em>Save to index.html</em> when you are done.</p>`)}
+  ${step(3,'Saving writes into index.html',`<p style="margin:0">Your team's data lives inside index.html, in a block near the top. In Chrome or Edge, the first time you press Save you choose your copy of index.html, and after that it saves straight into the file. In other browsers, Save downloads a new index.html and you replace the one in your repo folder with it. Either way the file changes, so git sees your update.</p>`)}
+  ${step(4,'Pull, change, save, push',`<p style="margin:0">Before you start, pull the repo so you have everyone's latest work. Make your changes, press Save, then commit and push. Do it in small steps, and push at the end of each work session. If a teammate's changes arrive while the page is open, the tool warns you before it saves over them. Reload the page after a pull.</p><p class="note" style="margin:8px 0 0">Move a card to Done on the day the work is finished, because the chart drops on that date. If you log something late, edit the task and use the real done date. Work added part way through a sprint goes in as a new task, and the line goes up. That is normal and worth talking about at the review.</p>`)}
+  ${step(5,'If git reports a conflict',`<p style="margin:0">The data sits near the top of index.html with one task on each line, so changes to different tasks merge by themselves. If two people change the same task, git marks the lines. Open index.html in a text editor, keep the version you want, delete the marker lines, and reload the page.</p>`)}
+  ${step(6,'Showing it at a stand-up',`<p style="margin:0">The Scrum Master pulls the repo, opens index.html, and shares their screen or brings the laptop. A good order is the Overview first, then the current sprint's burn down and board, then the Contribution tab. For each person, say what they finished since last time, what they will do next, and what is blocking them.</p><p class="note" style="margin:8px 0 0">The Contribution tab marks a finished week with nothing done as a red zero. Treat that as a reason to ask, not a verdict. Points show the size of the work, not the effort someone put in.</p>`)}
+  ${step(7,'At the end of each sprint',`<p style="margin:0">Hold the review on the last day. Write what you showed the client, what went well and what to change in the notes box at the bottom of the sprint. Then plan the next sprint. Sprint 3 ends with the minimum viable product, which the team presents.</p>`)}
+  ${step(8,'Backups, if you want one',`<p style="margin:0"><em>Save and share → Export backup</em> gives you the whole project as a JSON file, and <em>Import backup</em> loads one, or you can drag the file onto the page. Importing replaces what is on screen. You do not need this for the routine above.</p>`)}`;
+}
+function vSetup(){
+  const p=S.project;
+  return `
+  <div class="card"><h2>Project</h2>
+    <div class="two"><div><label class="f" for="pName" style="margin-top:0">Project name</label><input type="text" id="pName" data-pf="name" value="${esc(p.name)}"></div>
+    <div><label class="f" for="pTeam" style="margin-top:0">Team name or number</label><input type="text" id="pTeam" data-pf="team" value="${esc(p.team)}"></div></div>
+    <label class="f" for="pBrief">Project brief</label><textarea id="pBrief" data-pf="brief" placeholder="A couple of lines on what the client wants">${esc(p.brief)}</textarea>
+    <div class="two"><div><label class="f" for="pStart">Project start date</label><input type="date" id="pStart" data-pf="startDate" value="${p.startDate}"></div>
+    <div><div class="note" style="margin-top:28px">${totalWeeks()} weeks in total, ending ${fmt(sprintInfo(2).end)}</div></div></div>
+    <p class="note">Three sprints run back to back. Each ends with a review on its last day, and the next one starts that day. Sprint 3 ends with the final presentation.</p></div>
+  <div class="card sec"><h2>Sprints</h2>
+    ${S.sprints.map((sp,i)=>`<div style="display:grid;grid-template-columns:1fr 130px 1fr;gap:10px;margin-bottom:10px;align-items:end"><div><label class="f" for="sn${i}" style="margin-top:0">Sprint ${i+1} name</label><input type="text" id="sn${i}" data-sname="${i}" value="${esc(sp.name)}"></div><div><label class="f" for="sw${i}" style="margin-top:0">Length</label><select id="sw${i}" data-sweeks="${i}">${Array.from({length:12},(_,k)=>k+1).map(n=>`<option value="${n}" ${sp.weeks===n?'selected':''}>${n} week${n>1?'s':''}</option>`).join('')}</select></div><div class="note" style="padding-bottom:8px">${fmt(sprintInfo(i).start)} to ${fmt(sprintInfo(i).end)}</div></div>`).join('')}
+    <p class="note">Sprints can be different lengths. Changing one moves the dates of the sprints after it. Tasks keep their own dates.</p></div>
+  <div class="card sec"><h2>Team</h2>
+    ${S.members.map((m,i)=>`<div class="memrow">${avatar(m.id)}<input type="text" aria-label="Name of member ${i+1}" data-mf="name" data-id="${m.id}" value="${esc(m.name)}"><input type="text" aria-label="Role of member ${i+1}" placeholder="Role, e.g. Scrum Master" data-mf="role" data-id="${m.id}" value="${esc(m.role)}"><button class="btn small danger" data-act="rmMember" data-id="${m.id}" aria-label="Remove ${esc(m.name)}">Remove</button></div>`).join('')}
+    <button class="btn small" data-act="addMember" ${S.members.length>=8?'disabled':''}>+ Add member</button> <button class="btn small" data-act="resetTeam">Reset team to default</button>
+    <p class="note">Groups are normally six. Roles can rotate each sprint, so change them whenever you like. Removing someone leaves their tasks unassigned.</p></div>
+  <div class="card sec"><h2>Saving and sharing</h2>
+    <p style="margin-top:0">Your team's data is stored inside <strong>index.html</strong> itself. After you make changes, press <em>Save to index.html</em> at the top, then commit and push. Before you start a session, pull, so you have everyone's latest work. ${isDirty()?'<strong style="color:var(--amber)">You have unsaved changes right now.</strong>':'Nothing is waiting to be saved.'}</p>
+    <p class="note">In Chrome or Edge, the first time you save you choose your copy of index.html, and after that it saves straight into the file. In other browsers it downloads a new index.html, and you replace the one in your repo folder. The <a href="#" data-act="view" data-v="guide" style="color:var(--accent)">Guide</a> has the full routine, and <em>Save and share</em> has a backup export as a spare.</p>
+  </div>`;
+}
+
+/* ---------- interactions ---------- */
+function setView(v){S.ui.view=v;save();render();window.scrollTo(0,0)}
+function openTask(id,sprint){
+  const t=id?S.tasks.find(x=>x.id===id):null;
+  const cur=t?t.sprint:(sprint!=null?sprint:(/^s[0-2]$/.test(S.ui.view)?+S.ui.view[1]:sprintAtDay(Math.max(0,diff(S.project.startDate,todayStr())))));
+  const d=t||{title:'',owner:'',points:3,sprint:cur,status:'todo',added:todayStr(),done:null};
+  const dlg=$('#taskDlg');
+  dlg.innerHTML=`<form id="taskForm"><h2>${t?'Edit task':'New task'}</h2>
+    <label class="f" for="tTitle">What needs doing?</label><input type="text" id="tTitle" required maxlength="140" value="${esc(d.title)}" placeholder="e.g. Interview two students about how they travel">
+    <div class="two"><div><label class="f" for="tOwner">Who owns it?</label><select id="tOwner"><option value="">Unassigned</option>${S.members.map(m=>`<option value="${m.id}" ${d.owner===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div>
+    <div><label class="f" for="tPts">Size (story points)</label><select id="tPts">${POINTS.map(n=>`<option ${d.points===n?'selected':''}>${n}</option>`).join('')}</select></div></div>
+    <div class="two"><div><label class="f" for="tSprint">Sprint</label><select id="tSprint">${S.sprints.map((sp,i)=>`<option value="${i}" ${d.sprint===i?'selected':''}>Sprint ${i+1}: ${esc(sp.name)}</option>`).join('')}</select></div>
+    <div><label class="f" for="tStatus">Status</label><select id="tStatus">${STATUS.map(([k,l])=>`<option value="${k}" ${d.status===k?'selected':''}>${l}</option>`).join('')}</select></div></div>
+    <div class="two"><div><label class="f" for="tAdded">Added on</label><input type="date" id="tAdded" value="${d.added||todayStr()}"></div>
+    <div><label class="f" for="tDone">Done on</label><input type="date" id="tDone" value="${d.done||todayStr()}" ${d.status==='done'?'':'disabled'}></div></div>
+    <p class="note" style="margin:8px 0 0">Use the real date when something was finished, even if you are logging it late. Points: 1 is under an hour, 3 is about a day, 8 is most of the week.</p>
+    <div class="actions">${t?'<button type="button" class="btn danger left" data-act="delTask">Delete</button>':''}<button type="button" class="btn" data-act="closeDlg">Cancel</button><button class="btn primary" type="submit">${t?'Save':'Add task'}</button></div></form>`;
+  dlg.dataset.id=id||'';
+  $('#tStatus').addEventListener('change',e=>{$('#tDone').disabled=e.target.value!=='done'});
+  $('#taskForm').addEventListener('submit',e=>{e.preventDefault();submitTask(id)});
+  dlg.showModal();$('#tTitle').focus();
+}
+function submitTask(id){
+  const v={title:$('#tTitle').value.trim(),owner:$('#tOwner').value,points:+$('#tPts').value,sprint:+$('#tSprint').value,status:$('#tStatus').value,added:$('#tAdded').value||todayStr()};
+  if(!v.title)return;
+  v.done=v.status==='done'?($('#tDone').value||todayStr()):null;
+  if(id)Object.assign(S.tasks.find(t=>t.id===id),v);else S.tasks.push({id:uid(),c:Date.now(),...v});
+  save();$('#taskDlg').close();render();
+}
+function moveTask(id,dir){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  setStatus(t,STATUS[Math.max(0,Math.min(2,STATUS.findIndex(x=>x[0]===t.status)+dir))][0]);
+}
+function setStatus(t,st){
+  if(t.status===st)return;
+  t.status=st;t.done=st==='done'?todayStr():null;save();render();
+}
+function wireDnD(){
+  document.querySelectorAll('.task').forEach(c=>{
+    c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',c.dataset.id);e.dataTransfer.effectAllowed='move';c.classList.add('dragging')});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+  });
+  document.querySelectorAll('.col').forEach(col=>{
+    col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});
+    col.addEventListener('dragleave',()=>col.classList.remove('over'));
+    col.addEventListener('drop',e=>{e.preventDefault();col.classList.remove('over');
+      const t=S.tasks.find(x=>x.id===e.dataTransfer.getData('text/plain'));if(t)setStatus(t,col.dataset.drop)});
+  });
+}
+function ask(title,body,okLabel){
+  return new Promise(res=>{
+    const d=$('#confirmDlg');
+    d.innerHTML=`<h2>${esc(title)}</h2><p>${esc(body)}</p><div class="actions"><button class="btn" id="cNo">Cancel</button><button class="btn danger" id="cYes">${esc(okLabel)}</button></div>`;
+    d.showModal();
+    $('#cNo').onclick=()=>{d.close();res(false)};$('#cYes').onclick=()=>{d.close();res(true)};
+  });
+}
+function exportData(){return JSON.stringify(S,null,2)}
+function csvEscape(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(){
+  const rows=[['Sprint','Task','Owner','Points','Status','Added','Done']];
+  S.tasks.slice().sort((a,b)=>a.sprint-b.sprint).forEach(t=>rows.push([S.sprints[t.sprint].name,t.title,ownerName(t.owner),t.points,(STATUS.find(x=>x[0]===t.status)||[])[1],t.added||'',t.done||'']));
+  return rows.map(r=>r.map(csvEscape).join(',')).join('\n');
+}
+function showIO(kind){
+  const d=$('#ioDlg');
+  const isImp=kind==='import';
+  const text=kind==='csv'?exportCSV():(isImp?'':exportData());
+  d.innerHTML=`<h2>${isImp?'Import a backup':kind==='csv'?'Tasks as CSV':'Backup file'}</h2>
+   <p class="note" style="margin-top:0">${isImp?'Choose a backup file you exported earlier, or paste its contents below. This replaces what is on screen. Press Save afterwards to write it into index.html.':kind==='csv'?'Download it, or copy the text and paste it into a file.':'A spare copy of everything in the tool. You do not need it for the normal routine, because Save writes your data into index.html. Keep it somewhere safe if you want a backup.'}</p>
+   <textarea id="ioText" style="min-height:200px;font-family:var(--mono);font-size:12px" ${isImp?'placeholder="Paste JSON here"':'readonly'}>${esc(text)}</textarea>
+   <p class="note" id="ioMsg" role="status"></p>
+   <div class="actions">${isImp?'<button class="btn left" data-act="pickFile">Choose file…</button>':''}<button class="btn" data-act="closeIO">Close</button>
+   ${isImp?'<button class="btn primary" data-act="doImport">Import</button>':'<button class="btn" data-act="copyIO">Copy</button><button class="btn primary" data-act="dlIO" data-kind="'+kind+'">Download</button>'}</div>`;
+  d.showModal();
+}
+function importText(txt){
+  try{const d=JSON.parse(txt);if(!valid(d))throw 0;
+    d.ui=d.ui||{view:'overview',filter:'all'};d.ui.filter='all';S=d;save();$('#ioDlg').close();render();return true}
+  catch(e){const m=$('#ioMsg');if(m)m.textContent='That does not look like a backup from this tool.';return false}
+}
+function download(name,text,type){
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('#ioMsg').textContent='Download started. If nothing arrives, use Copy instead.'}
+  catch(e){$('#ioMsg').textContent='Downloads are blocked here. Use Copy instead.'}
+}
+function loadExample(){
+  const t0=todayStr(),n=blank();
+  n.project={name:'Campus bike share app',team:'Team 4 (example)',brief:'The students’ union wants a simple way to book and track shared bikes around campus. This is made-up data to show how the tool looks mid-project.',startDate:mondayOf(addDays(t0,-38))};
+  n.sprints[0].weeks=4;n.sprints[1].weeks=3;n.sprints[2].weeks=5;
+  const names=[['Ana Silva','Scrum Master'],['Ben Okafor','Product Owner'],['Chloe Wright',''],['Dev Patel',''],['Ella Novak',''],['Femi Adeyemi','']];
+  n.members.forEach((m,i)=>{m.name=names[i][0];m.role=names[i][1]});
+  const ids=n.members.map(m=>m.id),len=28,today=diff(n.project.startDate,t0);
+  const mk=(sp,list)=>list.forEach(([title,o,p,a,d,st])=>{
+    const base=sp*len,dayAdd=Math.min(base+a,today),dayDone=d==null?null:Math.min(base+d,today);
+    const status=d!=null&&base+d<=today?'done':(st||'todo');
+    n.tasks.push({id:uid(),c:n.tasks.length+1,title,owner:ids[o],points:p,sprint:sp,status,added:addDays(n.project.startDate,dayAdd),done:status==='done'?addDays(n.project.startDate,dayDone):null});
+  });
+  mk(0,[['Interview three students about bike use',0,3,0,5],['Write user stories for core journeys',1,5,0,6],['Competitor review of three bike apps',2,3,0,4],['Draft stakeholder map',3,2,0,3],['Set up GitHub repo and project board',4,1,0,2],['Run a survey, aim for 20 responses',5,3,1,6],['Prioritise requirements (MoSCoW)',1,3,7,12],['Non-functional requirements list',2,2,7,10],['Use case diagram',3,3,10,11],['Requirements document v1',0,5,10,13],['Personas from interview notes',5,3,10,9],['Clarify scope with the client',1,1,14,15],['Sprint 1 review slides',4,2,18,19],['Interview synthesis',0,3,12,16],['Glossary of project terms',2,1,12,18],['Traceability table',3,3,14,24],['Requirements document v2',0,3,14,25],['Review pack for the client',1,2,14,26],['Accessibility requirements check',2,2,12,null,'doing']]);
+  mk(1,[['Choose the tech stack',0,2,0,3],['Wireframes for the booking flow',5,5,0,5],['Prototype the map view',2,5,0,4],['Bike list endpoint in the back end',3,5,0,null,'doing'],['Login proof of concept',4,3,0,9],['Usability check with three students',1,3,0,null,'doing'],['Risk log',1,2,0,6],['Payment API spike',3,5,0,null],['Proof of concept demo script',0,2,0,null],['QR code scan spike',4,3,6,null]]);
+  mk(2,[['Booking flow',5,8,0,null],['Bike availability screen',2,5,0,null],['Account and login',4,5,0,null],['Admin view for the union',3,5,0,null],['Test plan and results',1,3,0,null],['Final presentation slides',0,3,0,null],['User guide',2,2,0,null],['Deploy the MVP',3,3,0,null]]);
+  n.sprints[0].review='Showed the requirements document to the client. They asked us to drop the loyalty points idea. Retro: we left interviews too late, so book them in week 1 next time.';
+  n.ui={view:'overview',filter:'all'};
+  S=n;save();render();
+}
+
+document.addEventListener('click',async e=>{
+  const mb=$('#menu');
+  if(!e.target.closest('.menuwrap')){mb.classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  if(act==='view'){e.preventDefault();setView(a.dataset.v)}
+  else if(act==='saveFile')saveFile();
+  else if(act==='restoreDraft'){if(orphanDraft){const ui=S.ui;S=orphanDraft.state;S.tasks.sort(byCreated);S.ui=ui;orphanDraft=null;save();render();showBanner('Restored your unsaved changes. They are not in index.html until you press Save.')}}
+  else if(act==='bannerClose')$('#banner').hidden=true;
+  else if(act==='menu'){const o=mb.classList.toggle('open');a.setAttribute('aria-expanded',o)}
+  else if(act==='addTask'){mb.classList.remove('open');openTask(null,a.dataset.sprint!=null?+a.dataset.sprint:null)}
+  else if(act==='editTask')openTask(a.dataset.id);
+  else if(act==='move')moveTask(a.dataset.id,+a.dataset.d);
+  else if(act==='filter'){S.ui.filter=a.dataset.f;save();render()}
+  else if(act==='closeDlg')$('#taskDlg').close();
+  else if(act==='delTask'){const id=$('#taskDlg').dataset.id;$('#taskDlg').close();
+    if(await ask('Delete this task?','It will disappear from the board and the burn down.','Delete')){S.tasks=S.tasks.filter(t=>t.id!==id);save();render()}}
+  else if(act==='exportJSON'){mb.classList.remove('open');showIO('json')}
+  else if(act==='exportCSV'){mb.classList.remove('open');showIO('csv')}
+  else if(act==='importOpen'){mb.classList.remove('open');showIO('import')}
+  else if(act==='closeIO')$('#ioDlg').close();
+  else if(act==='copyIO'){const t=$('#ioText');t.select();let ok=false;try{ok=await navigator.clipboard.writeText(t.value).then(()=>true)}catch(x){try{ok=document.execCommand('copy')}catch(y){}}$('#ioMsg').textContent=ok?'Copied.':'Select the text and copy it by hand.'}
+  else if(act==='dlIO'){const csv=a.dataset.kind==='csv';download(csv?'tasks.csv':'sprint-burndown-backup.json',$('#ioText').value,csv?'text/csv':'application/json')}
+  else if(act==='pickFile')$('#fileIn').click();
+  else if(act==='doImport')importText($('#ioText').value);
+  else if(act==='print'){mb.classList.remove('open');try{window.print()}catch(x){}}
+  else if(act==='example'){mb.classList.remove('open');if(!S.tasks.length||await ask('Replace your work with the example?','Your current tasks and team will be overwritten. Export first if you want to keep them.','Replace'))loadExample()}
+  else if(act==='clear'){mb.classList.remove('open');if(await ask('Clear everything?','All tasks, team names and notes will be removed from this browser.','Clear everything')){S=blank();save();render()}}
+  else if(act==='addMember'){if(S.members.length<8){S.members.push({id:uid(),name:'Member '+(S.members.length+1),role:''});save();render()}}
+  else if(act==='resetTeam'){if(await ask('Reset the team to default?','The team goes back to six members named Member 1 to Member 6 with no roles. Tasks stay on the board and keep the same slot, so a task owned by the third person in the list will belong to Member 3. Tasks owned by anyone beyond the sixth become unassigned.','Reset team')){
+    S.members.forEach((m,i)=>{m.name='Member '+(i+1);m.role=''});
+    while(S.members.length<6)S.members.push({id:uid(),name:'Member '+(S.members.length+1),role:''});
+    S.members.slice(6).forEach(m=>S.tasks.forEach(t=>{if(t.owner===m.id)t.owner=''}));
+    S.members=S.members.slice(0,6);S.ui.filter='all';save();render()}}
+  else if(act==='rmMember'){const m=mem(a.dataset.id);if(m&&await ask('Remove '+m.name+'?','Their tasks stay on the board as unassigned.','Remove')){S.tasks.forEach(t=>{if(t.owner===m.id)t.owner=''});S.members=S.members.filter(x=>x.id!==m.id);save();render()}}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.field){S.sprints[+el.dataset.i][el.dataset.field]=el.value;save()}
+  else if(el.dataset.pf&&el.dataset.pf!=='startDate'){S.project[el.dataset.pf]=el.value;save();renderHeader()}
+  else if(el.dataset.mf){mem(el.dataset.id)[el.dataset.mf]=el.value;save();renderHeader()}
+  else if(el.dataset.sname!=null){S.sprints[+el.dataset.sname].name=el.value;save();renderTabs()}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.pf==='startDate'){if(el.value){S.project.startDate=el.value;save();render()}}
+  else if(el.dataset.sweeks!=null){S.sprints[+el.dataset.sweeks].weeks=+el.value;save();render()}
+  else if(el.id==='fileIn'){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const t=$('#ioText');if(t)t.value=r.result;importText(r.result)};r.readAsText(f);el.value=''}
+});
+['dragover','drop'].forEach(ev=>document.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()}));
+document.addEventListener('drop',e=>{
+  const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f||!/\.json$/i.test(f.name))return;
+  const rd=new FileReader();rd.onload=async()=>{
+    let d;try{d=JSON.parse(rd.result)}catch(x){}
+    if(!d||!valid(d)){showBanner('That file is not a backup from this tool, so it was not loaded.');return}
+    if(await ask('Load '+f.name+'?','This replaces the board, team and notes saved in this browser. Export first if you have changes you want to keep.','Load file')){importText(rd.result);showBanner('Loaded '+f.name+'.')}};
+  rd.readAsText(f)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#menu').classList.remove('open')}});
+render();
+
+if(orphanDraft)showBanner('Unsaved changes from an earlier session were set aside, because index.html has changed since then, probably after a pull.',[['restoreDraft','Restore them']]);
+renderSaveState();
+</script>
+</body>
+</html>
