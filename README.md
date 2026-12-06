@@ -36,6 +36,24 @@ Sprint names and lengths can be changed in Setup. Each sprint can run for a diff
 - An overview of all three sprints.
 - A Guide tab inside the tool with the routine below.
 
+## What are story points?
+
+Story points are how Scrum teams measure the size of a task. A point is not an hour. It is a rough score for how much work a task is, taking in how long it will take, how tricky it is and how much you are unsure about. A small task gets a low number and a big one gets a high number.
+
+The tool offers 1, 2, 3, 5, 8 and 13. The gaps widen on purpose, because the bigger a task is, the less exactly you can judge it. If you are debating whether something is a 6 or a 7, pick 5 or 8 and move on.
+
+A rough way to start:
+
+- **1 or 2:** a small job, such as writing up interview notes or fixing a label.
+- **3 or 5:** a decent piece of work, such as drawing a set of wireframes or building one screen.
+- **8 or 13:** a big task. If you score something 13, try splitting it into smaller tasks.
+
+Agree the scale as a team in your first meeting. Choose one small task you all understand and call it a 1 or a 2, then size everything else against it. The numbers only need to mean the same thing to everyone on your team.
+
+Points are what the chart counts. The total of all the points in a sprint is the amount of work to burn down, and a task's points come off the line when it moves to Done. Keeping the scores consistent is what makes the chart useful, so a few badly sized tasks will not wreck it, but a team that gives everything a 1 will see the line drop in odd jumps.
+
+Points measure the size of the work, not who did it or how hard they tried. Two people can finish the same 3-point task in different times, and that is fine.
+
 ## Getting it
 
 1. One person downloads `index.html` and adds it to your team's private repository, where all six of you are contributors.
@@ -48,7 +66,7 @@ Sprint names and lengths can be changed in Setup. Each sprint can run for a diff
 2. Open **Sprint 1**, write the sprint goal, and add every task the team agrees to do. Give each task an owner and a size in story points.
 3. Press **Save to index.html**, then commit and push.
 
-Plan the whole sprint now. The more you plan on day one, the more honest the chart is. Points are a rough guide to size: 1 is under an hour, 3 is about a day, 8 is most of a week.
+Plan the whole sprint now. The more you plan on day one, the more honest the chart is. Points are a rough guide to size, explained above under *What are story points?*
 
 ## How saving works
 
