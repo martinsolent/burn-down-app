@@ -84,9 +84,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <div class="brand"><span class="dot"></span>Sprint burn down <span class="sub">about</span></div>
     <nav class="links">
-      <a href="#video">Video</a>
+      <a href="#scrum-video">Scrum intro</a>
+      <a href="#video">Tool video</a>
       <a href="#overview">Overview</a>
       <a href="#workflow">Workflow</a>
+      <a href="#reading">Reading</a>
       <a href="#get">Get the tool</a>
     </nav>
   </div>
@@ -114,8 +116,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </div>
 
+  <section id="scrum-video">
+    <h2>New to Agile and Scrum? Start here</h2>
+    <p class="sec-sub">About six minutes. It explains where sprints come from, who does what, how tasks and story points work, and how to read a burn down chart. No background needed.</p>
+    <div class="card video">
+      <video id="vid2" controls preload="metadata" playsinline>
+        <source src="Agile-Scrum-overview.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="Agile-Scrum-overview.mp4">Download the MP4</a>.
+      </video>
+      <div class="cap">
+        <span>Narrated, 5 min 49 s</span>
+        <a href="Agile-Scrum-overview.mp4" download>Download the MP4</a>
+      </div>
+    </div>
+    <div class="chapters" id="chapters2"></div>
+  </section>
+
   <section id="video">
-    <h2>Walkthrough video</h2>
+    <h2>Tool walkthrough video</h2>
     <p class="sec-sub">About four minutes. It follows one team from an empty project to a chart that burns down, then shows how the data is saved and pushed.</p>
     <div class="card video">
       <video id="vid" controls preload="metadata" playsinline>
@@ -170,6 +188,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="sec-sub" style="margin-top:14px">JSON export and import are there as a backup if something goes wrong with a merge. The normal route is the file in the repo.</p>
   </section>
 
+  <section id="reading">
+    <h2>Further reading</h2>
+    <p class="sec-sub">The methods in the videos are used in real teams. These are the original sources and a widely used industry tool.</p>
+    <div class="grid g2">
+      <div class="card"><span class="tag g">Scrum</span><h3><a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">The Scrum Guide</a></h3><p>The official definition of Scrum, written by its creators. Covers the roles, events and sprints used in your module.</p></div>
+      <div class="card"><span class="tag b">Agile</span><h3><a href="https://agilemanifesto.org/" target="_blank" rel="noopener">The Agile Manifesto</a></h3><p>The four values from 2001. The <a href="https://agilemanifesto.org/principles.html" target="_blank" rel="noopener">twelve principles</a> behind them are on a second page.</p></div>
+      <div class="card"><span class="tag a">Burn down</span><h3><a href="https://www.atlassian.com/agile/tutorials/burndown-charts" target="_blank" rel="noopener">Atlassian: burn down charts</a></h3><p>A tutorial on burn down charts from the company behind Jira, a tool many software teams use for sprints.</p></div>
+    </div>
+  </section>
+
   <section id="get">
     <h2>Get the tool</h2>
     <p class="sec-sub">Open it to try it, or download the file to start a team project.</p>
@@ -203,26 +231,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 (function(){
-  var chapters=[
-    ['0:00','Intro'],
-    ['0:35','Set up the project'],
-    ['0:54','Add the team'],
-    ['1:13','Plan sprint 1'],
-    ['1:58','The chart starts full'],
-    ['2:13','Watch it burn down'],
-    ['2:30','Scope changes mid-sprint'],
-    ['3:01','Tutor view'],
-    ['3:22','Save, commit and push']
-  ];
-  var v=document.getElementById('vid'), box=document.getElementById('chapters');
-  chapters.forEach(function(c){
-    var p=c[0].split(':'), s=(+p[0])*60+(+p[1]);
-    var b=document.createElement('button');
-    b.className='chapter'; b.type='button';
-    b.innerHTML='<span class="t">'+c[0]+'</span><span>'+c[1]+'</span>';
-    b.addEventListener('click',function(){ v.currentTime=s; v.play(); v.scrollIntoView({behavior:'smooth',block:'center'}); });
-    box.appendChild(b);
-  });
+  function wire(vid,box,chapters){
+    var v=document.getElementById(vid), el=document.getElementById(box);
+    chapters.forEach(function(c){
+      var p=c[0].split(':'), s=(+p[0])*60+(+p[1]);
+      var b=document.createElement('button');
+      b.className='chapter'; b.type='button';
+      b.innerHTML='<span class="t">'+c[0]+'</span><span>'+c[1]+'</span>';
+      b.addEventListener('click',function(){ v.currentTime=s; v.play(); v.scrollIntoView({behavior:'smooth',block:'center'}); });
+      el.appendChild(b);
+    });
+  }
+  wire('vid','chapters',[
+    ['0:00','Intro'],['0:35','Set up the project'],['0:54','Add the team'],['1:13','Plan sprint 1'],
+    ['1:58','The chart starts full'],['2:13','Watch it burn down'],['2:30','Scope changes mid-sprint'],
+    ['3:01','Tutor view'],['3:22','Save, commit and push']
+  ]);
+  wire('vid2','chapters2',[["0:00", "Welcome"], ["0:21", "Where Agile comes from"], ["0:57", "Scrum and sprints"], ["1:26", "The three roles"], ["1:57", "Scrum events"], ["2:30", "Tasks"], ["3:05", "Story points"], ["3:34", "Story points in practice"], ["4:10", "The burn down chart"], ["4:47", "Reading the chart"], ["5:17", "Using the tool"]]);
 })();
 </script>
 </body>

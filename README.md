@@ -6,7 +6,7 @@
 
 A burn down chart and task board for student teams. It follows the Scrum pattern: a team of six, three sprints, and a chart that shows how much work is left. It runs in the browser, so there is nothing to install. The whole tool is one file, `index.html`, and your team's data is saved inside that file.
 
-**Start here:** the [About page](https://martinsolent.github.io/burn-down-app/about.html) has a four-minute walkthrough video, a short overview and the launch and download buttons. To use the tool, download `index.html`, put it in your team's repository and open it from your own copy.
+**Start here:** the [About page](https://martinsolent.github.io/burn-down-app/about.html) has two videos (an introduction to Agile and Scrum for anyone new to them, and a walkthrough of the tool), a short overview, further reading and the launch and download buttons. To use the tool, download `index.html`, put it in your team's repository and open it from your own copy.
 
 [Open the About page](https://martinsolent.github.io/burn-down-app/about.html) | [Download index.html](https://github.com/martinsolent/burn-down-app/raw/main/index.html)
 
