@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint burn down: about</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#30363d;
+  --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff;
+  --green:#3fb950; --amber:#d29922; --red:#f85149;
+  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.2)}
+.brand span.sub{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400}
+nav.links{display:flex;gap:16px;font-size:13px}
+nav.links a{color:var(--muted)}
+nav.links a:hover{color:var(--text);text-decoration:none}
+
+.hero{padding:44px 0 28px}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:34px;line-height:1.2;margin:8px 0 12px;letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--muted);text-decoration:none}
+.btn.primary{background:#238636;border-color:rgba(240,246,252,.1);color:#fff}
+.btn.primary:hover{background:#2ea043}
+.btn svg{width:16px;height:16px;fill:currentColor}
+
+section{padding:26px 0}
+h2{font-size:20px;margin:0 0 4px}
+.sec-sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.video{padding:0;overflow:hidden}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.video .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.video .cap code{font-family:var(--mono);font-size:12px}
+
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
+.chapter{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.chapter:hover{border-color:var(--accent)}
+.chapter .t{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.grid .card h3{margin:0 0 6px;font-size:15px}
+.grid .card p{margin:0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-bottom:10px}
+.tag.g{color:var(--green);border-color:rgba(63,185,80,.4)}
+.tag.a{color:var(--amber);border-color:rgba(210,153,34,.4)}
+.tag.b{color:var(--accent);border-color:rgba(88,166,255,.4)}
+
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--accent)}
+ol.steps b{display:block;font-weight:600;margin-bottom:2px}
+ol.steps span{color:var(--muted);font-size:14px}
+code,kbd{font-family:var(--mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.get .card h3{margin:0 0 6px;font-size:15px}
+.get .card p{margin:0 0 14px;color:var(--muted);font-size:14px}
+
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:600px){h1{font-size:27px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Sprint burn down <span class="sub">about</span></div>
+    <nav class="links">
+      <a href="#video">Video</a>
+      <a href="#overview">Overview</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#get">Get the tool</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">For student project teams and their tutors</div>
+    <h1>Track a team project one sprint at a time</h1>
+    <p class="lede">A burn down chart, a task board and a contribution view in one HTML file. The team's data lives inside that file, so it travels with the project in the team's own GitHub repo.</p>
+    <div class="actions">
+      <a class="btn primary" href="index.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 0 0 .77.42l8.5-5.5a.5.5 0 0 0 0-.84l-8.5-5.5A.5.5 0 0 0 4 2.5Z"/></svg>
+        Launch the tool
+      </a>
+      <a class="btn" href="index.html" download="index.html">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.25 1.75a.75.75 0 0 1 1.5 0v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 0 1 1.06-1.06l2.22 2.22V1.75ZM2.5 12.25a.75.75 0 0 1 1.5 0v1h8v-1a.75.75 0 0 1 1.5 0v1.75a.75.75 0 0 1-.75.75H3.25a.75.75 0 0 1-.75-.75v-1.75Z"/></svg>
+        Download index.html
+      </a>
+      <a class="btn" href="https://github.com/martinsolent/burn-down-app" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </div>
+
+  <section id="video">
+    <h2>Walkthrough video</h2>
+    <p class="sec-sub">About four minutes. It follows one team from an empty project to a chart that burns down, then shows how the data is saved and pushed.</p>
+    <div class="card video">
+      <video id="vid" controls preload="metadata" playsinline>
+        <source src="Sprint-burn-down-walkthrough.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="Sprint-burn-down-walkthrough.mp4">Download the MP4</a>.
+      </video>
+      <div class="cap">
+        <span>Narrated, 3 min 54 s</span>
+        <a href="Sprint-burn-down-walkthrough.mp4" download>Download the MP4</a>
+      </div>
+    </div>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section id="overview">
+    <h2>What it does</h2>
+    <p class="sec-sub">Built for a module where groups of six work through three sprints: requirements, proof of concept, then a minimum viable product.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag g">Burn down</span>
+        <h3>See whether the sprint is on track</h3>
+        <p>Each sprint has its own chart. The ideal line runs from the starting scope down to zero, and the actual line drops as tasks are marked done. If scope grows mid-sprint, the line goes up with it.</p>
+      </div>
+      <div class="card">
+        <span class="tag b">Tasks</span>
+        <h3>Who is doing what</h3>
+        <p>Every task has an owner, a size, a status and a done date. Sprint lengths are set per sprint, so a two-week and a four-week sprint can sit in the same project.</p>
+      </div>
+      <div class="card">
+        <span class="tag a">Contribution</span>
+        <h3>A view for the tutor</h3>
+        <p>The Contribution tab shows each member's tasks and completed work by sprint. It makes uneven weeks easy to spot at a stand-up, before they turn into a problem at the end.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Guide</span>
+        <h3>Instructions built in</h3>
+        <p>An eight-step Guide tab sits inside the tool, and there is an example team to load if students want to see a filled-in project first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <h2>How a team uses it</h2>
+    <p class="sec-sub">No server and no accounts beyond GitHub. The repo is the shared storage.</p>
+    <ol class="steps">
+      <li><div><b>Put the file in the team repo</b><span>One person downloads <code>index.html</code> and commits it to the team's private repository. All six are contributors.</span></div></li>
+      <li><div><b>Pull before you start</b><span>Everyone pulls the latest copy, opens it in Chrome or Edge, and works in it as normal: adding tasks, moving them on, marking them done.</span></div></li>
+      <li><div><b>Save to index.html</b><span>The Save button writes the team's data back into the file itself. Each task sits on its own line, so Git can merge two people's changes cleanly.</span></div></li>
+      <li><div><b>Commit and push</b><span>Push the changed file like any other piece of project work. Contributions then show up in the commit history too.</span></div></li>
+      <li><div><b>Stand-ups with the tutor</b><span>The Scrum Master pulls, opens their up-to-date local copy and walks the tutor through the chart and the Contribution tab.</span></div></li>
+    </ol>
+    <p class="sec-sub" style="margin-top:14px">JSON export and import are there as a backup if something goes wrong with a merge. The normal route is the file in the repo.</p>
+  </section>
+
+  <section id="get">
+    <h2>Get the tool</h2>
+    <p class="sec-sub">Open it to try it, or download the file to start a team project.</p>
+    <div class="get">
+      <div class="card">
+        <h3>Launch</h3>
+        <p>Opens <code>index.html</code> from this folder or site. Load the example team from the header menu to see a populated chart.</p>
+        <a class="btn primary" href="index.html">Launch the tool</a>
+      </div>
+      <div class="card">
+        <h3>Download</h3>
+        <p>One file, around 60 KB. Save it, add it to your repo and commit it.</p>
+        <a class="btn" href="index.html" download="index.html">Download index.html</a>
+      </div>
+      <div class="card">
+        <h3>Repository</h3>
+        <p>The README covers setup, saving, merge conflicts and notes for tutors.</p>
+        <a class="btn" href="https://github.com/martinsolent/burn-down-app" target="_blank" rel="noopener">Open on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sprint burn down, a teaching tool by Marty.</span>
+    <span><a href="README.md">README</a> · <a href="https://github.com/martinsolent/burn-down-app" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var chapters=[
+    ['0:00','Intro'],
+    ['0:35','Set up the project'],
+    ['0:54','Add the team'],
+    ['1:13','Plan sprint 1'],
+    ['1:58','The chart starts full'],
+    ['2:13','Watch it burn down'],
+    ['2:30','Scope changes mid-sprint'],
+    ['3:01','Tutor view'],
+    ['3:22','Save, commit and push']
+  ];
+  var v=document.getElementById('vid'), box=document.getElementById('chapters');
+  chapters.forEach(function(c){
+    var p=c[0].split(':'), s=(+p[0])*60+(+p[1]);
+    var b=document.createElement('button');
+    b.className='chapter'; b.type='button';
+    b.innerHTML='<span class="t">'+c[0]+'</span><span>'+c[1]+'</span>';
+    b.addEventListener('click',function(){ v.currentTime=s; v.play(); v.scrollIntoView({behavior:'smooth',block:'center'}); });
+    box.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
